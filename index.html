@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asma's Academy Quest - Portfolio 3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<!-- Choix du Mode -->
+    <div id="choice-screen">
+        <h2 id="choice-title" class="marker text-5xl mb-12 text-pink-400">Asma's Academy Quest - Portfolio 3D</h2>
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Bouton Mode Jeu -->
+            <button onclick="startMode('game')" class="group p-8 glass rounded-[40px] hover:bg-pink-500 hover:text-white transition-all w-80 text-white">
+                <div class="text-6xl mb-4">🎮</div>
+                <h3 id="mode-game-title" class="text-2xl font-bold mb-2 uppercase">Mode Aventure</h3>
+                <p id="mode-game-desc" class="text-sm opacity-70">Explore l'académie en 3D avec les touches Z/Q/S/D.</p>
+            </button>
+            <!-- Bouton Mode Traditionnel -->
+            <button onclick="startMode('classic')" class="group p-8 glass rounded-[40px] hover:bg-blue-500 hover:text-white transition-all w-80 text-white">
+                <div class="text-6xl mb-4">📄</div>
+                <h3 id="mode-classic-title" class="text-2xl font-bold mb-2 uppercase">Mode Classique</h3>
+                <p id="mode-classic-desc" class="text-sm opacity-70">Accède directement aux informations en format standard.</p>
+            </button>
+        </div>
+        <!-- Sélecteur de langue initial -->
+        <div class="mt-12 flex gap-4">
+            <button onclick="changeLanguage('fr')" class="p-2 px-6 bg-white/10 rounded-full hover:bg-white/20 transition-colors">FR 🇫🇷</button>
+            <button onclick="changeLanguage('en')" class="p-2 px-6 bg-white/10 rounded-full hover:bg-white/20 transition-colors">EN 🇬🇧</button>
+        </div>
+    </div>
+    <!-- Instruction de départ -->
+    <div id="start-instruction" onclick="this.style.opacity='0'; setTimeout(()=>this.remove(), 800)">
+        <h2 id="welcome-title" class="marker text-5xl mb-6 text-pink-400">BIENVENUE 🌸</h2>
+        <p id="welcome-keys" class="text-2xl font-bold mb-4 text-center">Utilise <span class="bg-pink-500 px-3 py-1 rounded">Q / D</span> ou les <span class="bg-pink-500 px-3 py-1 rounded">FLÈCHES</span> pour tourner</p>
+        <p id="welcome-action" class="marker text-4xl animate-bounce text-yellow-300">RETOURNE-TOI !</p>
+        <p id="welcome-click" class="mt-10 text-gray-400 animate-pulse text-sm text-center">L'aventure commence derrière toi...<br>Clique pour explorer</p>
+    </div>
+
+<div id="standard-portfolio" style="display: none; position: fixed; inset: 0; background: #f8fafc; overflow-y: auto; z-index: 100;">
+        <!-- Barre de navigation classique -->
+        <nav class="bg-white border-b p-6 flex justify-between items-center sticky top-0 z-50 shadow-sm">
+            <div>
+                <h1 class="text-2xl font-bold marker">Asma MOUGNI</h1>
+                <p class="text-xs text-pink-500 font-bold uppercase tracking-widest">Data Scientist</p>
+            </div>
+            <div class="flex gap-4">
+                <!-- Permet de changer de langue même en mode classique -->
+                <button onclick="changeLanguage('fr')" class="text-xs font-bold hover:text-pink-500">FR</button>
+                <button onclick="changeLanguage('en')" class="text-xs font-bold hover:text-pink-500">EN</button>
+                <!-- Bouton pour revenir au choix initial -->
+                <button onclick="window.location.reload()" class="ml-4 px-6 py-2 bg-pink-500 text-white rounded-full font-bold shadow-lg hover:bg-pink-600 transition-colors">RETOUR MENU</button>
+            </div>
+        </nav>
+        
+        <!-- Zone où le contenu sera injecté par JavaScript -->
+        <div id="classic-content" class="max-w-4xl mx-auto p-8 md:p-16 space-y-12">
+            <!-- Les sections comme 'Formation', 'Expériences' vont apparaître ici -->
+        </div>
+        
+        <!-- Pied de page du mode classique -->
+        <footer class="bg-slate-900 text-white p-12 text-center">
+            <p class="marker text-2xl mb-4">Merci pour votre visite !</p>
+            <p class="opacity-50 text-sm">Portfolio conçu par Asma MOUGNI.</p>
+        </footer>
+    </div>
+
+    <!-- Écran Final -->
+    <div id="final-screen">
+        <h2 id="final-title" class="marker text-6xl mb-8 text-pink-400">EXPLORATION TERMINÉE ! 🏆</h2>
+        <p id="final-thanks" class="text-3xl font-bold mb-6">Merci infiniment pour votre temps.</p>
+        <p id="final-text" class="text-xl mb-12 max-w-3xl mx-auto leading-relaxed text-gray-200 text-center">
+            J'espère que ce voyage interactif à travers mon parcours vous a plu. N'hésitez pas à me contacter sur LinkedIn pour toute suggestion !
+        </p>
+        <div class="flex flex-wrap justify-center gap-6">
+            <a id="btn-github" href="https://github.com/Ikeepmyideas/portfolio-game" target="_blank" class="social-link bg-white text-black border-none hover:bg-pink-100">
+                <i data-lucide="github"></i> Liker mon Repo GitHub
+            </a>
+            <a id="btn-linkedin" href="https://www.linkedin.com/in/asma-mougni" target="_blank" class="social-link bg-[#0077b5] text-white border-none hover:bg-[#005a87] hover:text-white">
+                <i data-lucide="linkedin"></i> Me contacter sur LinkedIn
+            </a>
+        </div>
+        <button id="btn-resume" onclick="document.getElementById('final-screen').style.display='none'" class="mt-16 text-sm uppercase tracking-[0.3em] opacity-40 hover:opacity-100 transition-opacity">
+            Retourner explorer l'Oasis
+        </button>
+    </div>
+
+    <div id="ui-overlay">
+        <!-- Lang Switch -->
+        <div id="lang-switch" class="flex gap-2">
+            <button onclick="changeLanguage('fr')" class="glass p-2 rounded-lg hover:bg-pink-100 transition-colors">FR 🇫🇷</button>
+            <button onclick="changeLanguage('en')" class="glass p-2 rounded-lg hover:bg-pink-100 transition-colors">EN 🇬🇧</button>
+        </div>
+
+        <div class="fixed top-8 left-8 p-5 glass rounded-2xl border-2 border-[#ffb7c5]">
+            <h1 id="user-display-name" class="text-lg font-bold text-[#d63384] tracking-tighter uppercase">Asma • Data Scientist</h1>
+            <div class="w-48 h-2 bg-gray-200 rounded-full mt-2 overflow-hidden">
+                <div id="exp-bar" class="h-full bg-[#ff69b4] transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p id="progression-label" class="text-[10px] mt-1 text-gray-500 font-bold uppercase tracking-widest text-center">Progression</p>
+            <div id="secret-badge">🥋 CEINTURE MARRON (7 ANS)</div>
+        </div>
+
+        <div id="quest-log" class="glass shadow-2xl">
+            <h3 id="objectives-title" class="marker text-xl mb-4 text-[#d63384]">OBJECTIFS</h3>
+            <div id="quest-list">
+                <div class="quest-item" id="q-education"><div class="quest-check"></div> <span id="txt-q-education">Formation Académique</span></div>
+                <div class="quest-item" id="q-experience"><div class="quest-check"></div> <span id="txt-q-experience">Expériences Pro</span></div>
+                <div class="quest-item" id="q-skills"><div class="quest-check"></div> <span id="txt-q-skills">Arbre des Compétences</span></div>
+                <div class="quest-item" id="q-hobbies"><div class="quest-check"></div> <span id="txt-q-hobbies">Mode de Vie & Karaté</span></div>
+                <div class="quest-item" id="q-links"><div class="quest-check"></div> <span id="txt-q-links">Réseaux & Contact</span></div>
+                <div class="quest-item" id="q-academy"><div class="quest-check"></div> <span id="txt-q-academy">Atteindre l'Académie</span></div>
+            </div>
+            <div class="mt-4 pt-4 border-t border-pink-100">
+                <p class="text-[10px] font-bold text-pink-400 uppercase tracking-widest text-center"><span id="secrets-label">Secrets trouvés</span> : <span id="secrets-count">0</span>/2</p>
+            </div>
+        </div>
+
+        <div id="interaction-prompt" class="marker">ESPACE POUR INTERAGIR 🌸</div>
+
+        <div class="fixed bottom-8 left-8 p-4 glass rounded-xl text-xs font-bold space-y-1">
+            <div class="flex items-center gap-2"><span class="bg-white p-1 rounded border shadow-sm">Z / ↑</span> <span id="ctrl-backward">RECULER</span></div>
+            <div class="flex items-center gap-2"><span class="bg-white p-1 rounded border shadow-sm">S / ↓</span> <span id="ctrl-forward">AVANCER</span></div>
+            <div class="flex items-center gap-2 text-pink-500 font-bold"><span class="bg-white p-1 rounded border shadow-sm">↑ ↑ ↓ ↓</span> <span id="ctrl-party">FÊTE !</span></div>
+        </div>
+    </div>
+
+    <!-- Modales -->
+    <div id="modal-container" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="px-10 pt-10 flex justify-between items-start border-b pb-6 bg-slate-50 rounded-t-[26px]">
+                <div>
+                    <h2 id="modal-title" class="text-4xl font-bold text-[#d63384] marker tracking-tight"></h2>
+                    <p id="modal-subtitle" class="text-sm text-gray-400 font-bold uppercase tracking-[0.2em] mt-2"></p>
+                </div>
+                <button onclick="closeModal()" class="text-5xl font-light hover:text-[#ff69b4] transition-colors">&times;</button>
+            </div>
+            <div id="modal-body" class="p-10 flex-1 text-slate-700 leading-relaxed overflow-y-auto"></div>
+            <div class="p-8 bg-[#fff0f5] text-center rounded-b-[26px]">
+                <button id="modal-close-btn" onclick="closeModal()" class="px-12 py-4 bg-[#ff69b4] text-white rounded-full font-bold shadow-xl hover:scale-105 transition-all uppercase tracking-widest text-sm">Quête validée</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
